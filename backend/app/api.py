@@ -432,8 +432,10 @@ async def realtime(ws: WebSocket):
         found = None
     if not found:
         try:
+            # Algún proxy (Render) retiene el cierre unos 20 s: el aviso llega antes
+            await ws.send_json({"type": "unauthorized"})
             await ws.close(4401)
-        except RuntimeError:
+        except (RuntimeError, WebSocketDisconnect):
             pass
         return
     user, sid = found

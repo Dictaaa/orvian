@@ -13,7 +13,7 @@ La app abre el socket y envía primero:
            "capabilities": ["open_app", "set_alarm"], "unsupported": {"accion": "motivo"}}}
 ```
 
-El servidor responde `ready`, o cierra con el código 4401 si el token no vale. El token nunca viaja en la URL.
+El servidor responde `ready`, o envía `unauthorized` y cierra con el código 4401 si el token no vale. El token nunca viaja en la URL.
 `capabilities` decide qué herramientas ve el modelo: en iOS no se le ofrece `set_alarm`, así que no puede prometerla.
 
 ## De la app al servidor

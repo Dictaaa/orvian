@@ -150,6 +150,7 @@ def test_websocket_turn_with_device_action(client, script):
 def test_websocket_rejects_bad_token(client):
     with client.websocket_connect("/v1/ws") as ws:
         ws.send_json({"type": "auth", "token": "falso"})
+        assert ws.receive_json() == {"type": "unauthorized"}
         assert ws.receive()["code"] == 4401
 
 
