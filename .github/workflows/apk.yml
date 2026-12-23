@@ -1,0 +1,39 @@
+name: APK de Android
+
+on:
+  workflow_dispatch:
+    inputs:
+      servidor:
+        description: "Dirección de tu servidor (https://....onrender.com)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SERVIDOR: ${{ inputs.servidor }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Comprobar la dirección
+        run: |
+          limpia="${SERVIDOR%/}"
+          [[ "$limpia" =~ ^https://[A-Za-z0-9.-]+$ ]] || { echo "::error::Escribe solo la dirección, por ejemplo https://orvian.onrender.com"; exit 1; }
+          echo "SERVIDOR=$limpia" >> "$GITHUB_ENV"
+      - name: Instalar Flutter
+        run: |
+          git clone --quiet --depth 1 --branch 3.47.2 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Compilar
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter build apk --release --target-platform android-arm,android-arm64 --dart-define=ORVIAN_SERVER="$SERVIDOR"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: orvian-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error

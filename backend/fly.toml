@@ -1,0 +1,29 @@
+# Los secretos no van aquí: se cargan con `fly secrets`.
+app = "CAMBIAR"
+primary_region = "iad"
+
+[env]
+ORVIAN_ENV = "production"
+ORVIAN_PUBLIC_URL = "https://CAMBIAR.fly.dev"
+ORVIAN_DATABASE_URL = "sqlite+aiosqlite:////data/orvian.db"
+
+# Una sola máquina con su disco: suficiente para uso personal
+[mounts]
+source = "datos"
+destination = "/data"
+
+[http_service]
+internal_port = 8080
+force_https = true
+auto_stop_machines = "off"
+min_machines_running = 1
+
+[[http_service.checks]]
+path = "/health"
+interval = "30s"
+timeout = "5s"
+grace_period = "40s"
+
+[[vm]]
+size = "shared-cpu-1x"
+memory = "512mb"

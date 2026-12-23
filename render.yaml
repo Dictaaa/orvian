@@ -1,0 +1,29 @@
+# Orvian en el plan gratuito de Render. Las claves no van aquí: Render las pide al crear el servicio.
+services:
+  - type: web
+    name: orvian
+    runtime: docker
+    plan: free
+    region: virginia
+    rootDir: backend
+    # Un archivo estático: comprobar la base de datos impediría que Neon se durmiera
+    healthCheckPath: /manifest.json
+    envVars:
+      - key: ORVIAN_ENV
+        value: production
+      - key: ORVIAN_JWT_SECRET
+        generateValue: true
+      - key: ORVIAN_ENCRYPTION_KEY
+        generateValue: true
+      - key: ORVIAN_DATABASE_URL
+        sync: false
+      - key: ORVIAN_SIGNUP_EMAILS
+        sync: false
+      - key: ORVIAN_FISH_API_KEY
+        sync: false
+      - key: ORVIAN_FISH_MODEL
+        value: s3-pro-free
+      - key: ORVIAN_FISH_VOICE_ID
+        value: a728b3e3bda3425799f0555792b463ff
+      - key: ORVIAN_FISH_VOICE_NAME
+        value: Jarvis

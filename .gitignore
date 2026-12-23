@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
+key.properties
+*.jks
+*.keystore
+node_modules/
